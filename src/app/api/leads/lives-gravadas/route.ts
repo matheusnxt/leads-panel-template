@@ -76,13 +76,15 @@ const ORIGENS_PADRAO = [
 ]
 // Prévias do projeto "[NXT] LP HealthGo" no Lovable.
 const PREVIA_LOVABLE = /^https:\/\/(id-preview--)?82ee0449-4f03-46cb-b2c9-cb172507c960[\w.-]*\.lovable(app|project)\.(app|com)$/
+// Prévia aberta dentro do editor do Lovable (o padrão acima não cobre ".lovable.app").
+const PREVIA_EDITOR = 'https://id-preview--82ee0449-4f03-46cb-b2c9-cb172507c960.lovable.app'
 const LOCAL = /^http:\/\/localhost:\d+$/
 
 function origemPermitida(origem: string | null): boolean {
   if (!origem) return false
   const extras = (process.env.LIVES_ALLOWED_ORIGINS ?? '').split(',').map(s => s.trim()).filter(Boolean)
   if ([...ORIGENS_PADRAO, ...extras].includes(origem)) return true
-  if (PREVIA_LOVABLE.test(origem)) return true
+  if (origem === PREVIA_EDITOR || PREVIA_LOVABLE.test(origem)) return true
   // localhost só fora de produção, para testar a página sem publicar.
   return process.env.NODE_ENV !== 'production' && LOCAL.test(origem)
 }
