@@ -214,3 +214,15 @@
 @media (max-width: 1100px) {
   .resumo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ── Estilo HealthGo ── */
+:global(:root[data-estilo='hg']) .card,
+:global(:root[data-estilo='hg']) .resumoCard { background: var(--hg-vidro); border: 1px solid var(--hg-borda); box-shadow: var(--hg-luz);  border-radius: 22px; animation: hg-subir 0.6s var(--hg-suave) backwards; }
+:global(:root[data-estilo='hg']) .resumoCard:nth-child(2) { animation-delay: 70ms; }
+:global(:root[data-estilo='hg']) .resumoCard:nth-child(3) { animation-delay: 140ms; }
+:global(:root[data-estilo='hg']) .resumoCard:nth-child(4) { animation-delay: 210ms; }
+:global(:root[data-estilo='hg']) .table thead th,
+:global(:root[data-estilo='hg']) .thStage,
+:global(:root[data-estilo='hg']) .thNum { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-faint); }
+:global(:root[data-estilo='hg']) .resumoCard::before { display: none; }
+:global(:root[data-estilo='hg']) .funnel { --funil-4: linear-gradient(180deg, #43A883, #1F7D5C); }

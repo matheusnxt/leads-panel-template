@@ -216,3 +216,6 @@
   color: var(--text-muted);
   font-size: 13px;
 }
+
+/* ── Estilo HealthGo ── */
+:global(:root[data-estilo='hg']) .statCard { background: var(--hg-vidro); border: 1px solid var(--hg-borda); box-shadow: var(--hg-luz);  border-radius: 22px; animation: hg-subir 0.6s var(--hg-suave) backwards; }

@@ -2,9 +2,9 @@
 
 import { useState } from 'react'
 import { usePathname } from 'next/navigation'
-import { Search, LayoutList, Columns3, Menu, Sun, Moon, RefreshCw } from 'lucide-react'
+import { Search, LayoutList, Columns3, Menu, RefreshCw } from 'lucide-react'
 import { useView } from '@/contexts/ViewContext'
-import { useTheme } from '@/contexts/ThemeContext'
+import EstiloMenu from './EstiloMenu'
 import styles from './Header.module.css'
 
 const TITLES: Record<string, { title: string; badge: string }> = {
@@ -22,7 +22,6 @@ const TITLES: Record<string, { title: string; badge: string }> = {
 
 export default function Header({ onMenu }: { onMenu?: () => void }) {
   const { view, setView, search, setSearch } = useView()
-  const { theme, toggleTheme } = useTheme()
   const [refreshing, setRefreshing] = useState(false)
   const pathname = usePathname()
   const meta = TITLES[pathname] ?? TITLES['/']
@@ -89,14 +88,7 @@ export default function Header({ onMenu }: { onMenu?: () => void }) {
           </button>
         )}
 
-        <button
-          className={styles.themeBtn}
-          onClick={toggleTheme}
-          title={theme === 'dark' ? 'Modo claro' : 'Modo escuro'}
-          aria-label="Alternar tema"
-        >
-          {theme === 'dark' ? <Sun size={17} strokeWidth={1.75} /> : <Moon size={17} strokeWidth={1.75} />}
-        </button>
+        <EstiloMenu className={styles.themeBtn} />
       </div>
     </header>
   )

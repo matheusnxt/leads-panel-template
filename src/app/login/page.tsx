@@ -93,6 +93,16 @@ export default function LoginPage() {
 
   return (
     <div className={styles.wrap}>
+      {/* Atmosfera do estilo HealthGo (some nos estilos clássicos) */}
+      <div className={styles.atmo} aria-hidden="true">
+        <span className={styles.foto} />
+        <span className={styles.grade} />
+        <span className={styles.brilho} />
+        <span className={styles.mol}>H₂</span>
+        <span className={styles.mol}>CH₄</span>
+        <span className={styles.mol}>H₂S</span>
+      </div>
+
       <form className={styles.card} onSubmit={handleSubmit}>
         <div className={styles.brand}>
           <Image

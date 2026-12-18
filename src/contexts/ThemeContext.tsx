@@ -2,36 +2,51 @@
 
 import { createContext, useContext, useEffect, useState } from 'react'
 
-type Theme = 'light' | 'dark'
+// Três estilos visuais. "healthgo" (o das landing pages novas) é o padrão; os dois
+// clássicos continuam disponíveis no botão de aparência.
+export type Estilo = 'healthgo' | 'claro' | 'escuro'
 
 type ThemeContextType = {
-  theme: Theme
-  toggleTheme: () => void
+  estilo: Estilo
+  setEstilo: (e: Estilo) => void
+  theme: 'light' | 'dark'
 }
 
-const ThemeContext = createContext<ThemeContextType>({ theme: 'light', toggleTheme: () => {} })
+const ThemeContext = createContext<ThemeContextType>({ estilo: 'healthgo', setEstilo: () => {}, theme: 'dark' })
 
-const STORAGE_KEY = 'app-theme'
+// Chave nova de propósito: a antiga ('app-theme') guardava só claro/escuro e
+// impediria o estilo novo de aparecer como principal para quem já usava o painel.
+export const CHAVE_ESTILO = 'app-estilo'
+
+function aplicar(estilo: Estilo) {
+  const raiz = document.documentElement
+  // O estilo HealthGo é uma camada sobre o modo escuro: reaproveita os ajustes
+  // que as telas já têm para fundo escuro.
+  raiz.setAttribute('data-theme', estilo === 'claro' ? 'light' : 'dark')
+  if (estilo === 'healthgo') raiz.setAttribute('data-estilo', 'hg')
+  else raiz.removeAttribute('data-estilo')
+}
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('light')
+  const [estilo, setEstiloState] = useState<Estilo>('healthgo')
 
-  // Lê o tema já aplicado pelo script anti-flash (data-theme no <html>)
+  // Lê o que o script anti-flash já aplicou no <html>
   useEffect(() => {
-    const current = document.documentElement.getAttribute('data-theme')
-    setTheme(current === 'dark' ? 'dark' : 'light')
+    const raiz = document.documentElement
+    const atual: Estilo = raiz.getAttribute('data-estilo') === 'hg'
+      ? 'healthgo'
+      : raiz.getAttribute('data-theme') === 'dark' ? 'escuro' : 'claro'
+    setEstiloState(atual)
   }, [])
 
-  const apply = (t: Theme) => {
-    setTheme(t)
-    document.documentElement.setAttribute('data-theme', t)
-    try { localStorage.setItem(STORAGE_KEY, t) } catch { /* ignora */ }
+  const setEstilo = (e: Estilo) => {
+    setEstiloState(e)
+    aplicar(e)
+    try { localStorage.setItem(CHAVE_ESTILO, e) } catch { /* ignora */ }
   }
 
-  const toggleTheme = () => apply(theme === 'dark' ? 'light' : 'dark')
-
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+    <ThemeContext.Provider value={{ estilo, setEstilo, theme: estilo === 'claro' ? 'light' : 'dark' }}>
       {children}
     </ThemeContext.Provider>
   )

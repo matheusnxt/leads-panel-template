@@ -160,3 +160,11 @@
   background: rgba(255, 255, 255, 0.08);
   color: #fff;
 }
+
+/* ── Estilo HealthGo ── */
+:global(:root[data-estilo='hg']) .sidebar { background: var(--gradient-dark); border-right: 1px solid var(--hg-borda); }
+:global(:root[data-estilo='hg']) .logo { justify-content: center; padding-bottom: 32px; }
+:global(:root[data-estilo='hg']) .navItem { border-radius: 999px; padding: 11px 14px; border: 1px solid transparent; transition: background 0.22s var(--hg-suave), border-color 0.22s var(--hg-suave), color 0.22s var(--hg-suave), transform 0.26s var(--hg-mola); }
+:global(:root[data-estilo='hg']) .navItem:hover { background: rgba(98,168,220,0.07); transform: translateX(2px); }
+:global(:root[data-estilo='hg']) .navItem.active { position: relative; color: #F0F1F5; background: linear-gradient(90deg, rgba(98,168,220,0.22), rgba(98,168,220,0.07)); border-color: rgba(140,195,236,0.32); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 0 26px rgba(98,168,220,0.14); }
+:global(:root[data-estilo='hg']) .navItem.active::after { content: ''; position: absolute; right: 14px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: #62A8DC; box-shadow: 0 0 10px rgba(140,195,236,0.95); }

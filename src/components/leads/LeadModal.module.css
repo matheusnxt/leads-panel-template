@@ -391,3 +391,9 @@
   transition: border-color 0.15s ease, color 0.15s ease;
 }
 .editBtn:hover { border-color: var(--hover-border); color: var(--text); }
+
+/* ── Estilo HealthGo ── */
+:global(:root[data-estilo='hg']) .backdrop { background: rgba(5,8,13,0.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+:global(:root[data-estilo='hg']) .modal { background: var(--hg-vidro); border: 1px solid var(--hg-borda); box-shadow: var(--hg-luz);  border-radius: 26px; }
+:global(:root[data-estilo='hg']) .utmItem,
+:global(:root[data-estilo='hg']) .priorNotice { border-radius: 16px; }

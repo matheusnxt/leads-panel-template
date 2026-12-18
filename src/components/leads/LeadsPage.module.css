@@ -86,3 +86,7 @@
   background: var(--background);
   padding-bottom: 4px;
 }
+
+/* ── Estilo HealthGo ── */
+:global(:root[data-estilo='hg']) .stickyBar { background: transparent; }
+:global(:root[data-estilo='hg']) .emptyIcon { border-radius: 999px; box-shadow: 0 0 34px rgba(98,168,220,0.24); }

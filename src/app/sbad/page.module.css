@@ -15,3 +15,7 @@
   background: var(--surface-2); border: 1px solid var(--muted); border-radius: var(--raio-botao);
 }
 .emptyHint code { color: var(--text); font-size: .8125rem; }
+
+/* ── Estilo HealthGo ── */
+:global(:root[data-estilo='hg']) .emptyIcon { border-radius: 999px; box-shadow: 0 0 34px rgba(98,168,220,0.24); }
+:global(:root[data-estilo='hg']) .emptyHint { border-radius: 999px; }

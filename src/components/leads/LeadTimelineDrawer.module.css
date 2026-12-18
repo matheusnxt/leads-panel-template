@@ -143,3 +143,6 @@
 @media (max-width: 600px) {
   .drawer { max-width: none; }
 }
+
+/* ── Estilo HealthGo ── */
+:global(:root[data-estilo='hg']) .drawer { background: #10151F; border-left: 1px solid var(--hg-borda); }

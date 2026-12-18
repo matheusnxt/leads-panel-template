@@ -379,11 +379,11 @@ const FUNNEL_STAGES: { key: keyof FunnelData; label: string }[] = [
 ]
 const FUNNEL_INSETS = [0, 6, 13, 20, 27, 33]
 const FUNNEL_FILLS = [
-  'linear-gradient(180deg,#4f46e5,#4338ca)',
-  'linear-gradient(180deg,#6366f1,#4f46e5)',
-  'linear-gradient(180deg,#a5b4fc,#818cf8)',
-  'linear-gradient(180deg,#c7d2fe,#a5b4fc)',
-  'linear-gradient(180deg,#10b981,#047857)',
+  'var(--funil-1, linear-gradient(180deg,#4f46e5,#4338ca))',
+  'var(--funil-2, linear-gradient(180deg,#6366f1,#4f46e5))',
+  'var(--funil-3, linear-gradient(180deg,#a5b4fc,#818cf8))',
+  'var(--funil-4, linear-gradient(180deg,#c7d2fe,#a5b4fc))',
+  'var(--funil-5, linear-gradient(180deg,#10b981,#047857))',
 ]
 const FUNNEL_DARKTEXT = [false, false, true, true, false]
 

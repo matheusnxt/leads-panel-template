@@ -340,3 +340,15 @@
   .toggleCount { margin-left: auto; font-weight: 500; color: var(--text-faint); }
   .barCollapsed { display: none; }
 }
+
+/* ── Estilo HealthGo ── */
+:global(:root[data-estilo='hg']) .dropdownBtn,
+:global(:root[data-estilo='hg']) .exportBtn,
+:global(:root[data-estilo='hg']) .sizeCtrl,
+:global(:root[data-estilo='hg']) .sortBtn,
+:global(:root[data-estilo='hg']) .mobileToggle { background: rgba(255,255,255,0.04); border: 1px solid var(--hg-borda); border-radius: 999px; }
+:global(:root[data-estilo='hg']) .dropdownBtn:hover,
+:global(:root[data-estilo='hg']) .exportBtn:hover,
+:global(:root[data-estilo='hg']) .sortBtn:hover { border-color: rgba(98,168,220,0.55); background: rgba(98,168,220,0.08); }
+:global(:root[data-estilo='hg']) .analyticsBtn { color: #fff; background: var(--gradient-cta); border: 1px solid rgba(255,255,255,0.24); border-radius: 999px; box-shadow: var(--hg-botao-luz); }
+:global(:root[data-estilo='hg']) .menu { background: var(--surface); border: 1px solid var(--hg-borda); border-radius: 18px; box-shadow: var(--sombra-3); }

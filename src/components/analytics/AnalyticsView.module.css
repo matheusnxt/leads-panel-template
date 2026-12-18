@@ -240,3 +240,9 @@
 }
 .dragHandle:hover { background: var(--surface-2); color: var(--text-muted); }
 .dragHandle:active { cursor: grabbing; }
+
+/* ── Estilo HealthGo ── */
+:global(:root[data-estilo='hg']) .card { background: var(--hg-vidro); border: 1px solid var(--hg-borda); box-shadow: var(--hg-luz);  border-radius: 22px; }
+:global(:root[data-estilo='hg']) .back { background: rgba(255,255,255,0.04); border: 1px solid var(--hg-borda); border-radius: 999px; }
+:global(:root[data-estilo='hg']) .segActive { color: #fff; background: var(--gradient-cta); border: 1px solid rgba(255,255,255,0.24); border-radius: 999px; box-shadow: var(--hg-botao-luz); }
+:global(:root[data-estilo='hg']) .segBtn { border-radius: 999px; }

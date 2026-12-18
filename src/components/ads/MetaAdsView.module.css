@@ -430,3 +430,17 @@
 
 .thInner { letter-spacing: .09em; }
 .tdNum, .thNum, .table { font-variant-numeric: tabular-nums; }
+
+/* ── Estilo HealthGo ── */
+:global(:root[data-estilo='hg']) .page { --ads-surface: transparent; --ads-glow: rgba(98,168,220,0.14); --ads-ring: rgba(98,168,220,0.22); }
+:global(:root[data-estilo='hg']) .kpi,
+:global(:root[data-estilo='hg']) .card { background: var(--hg-vidro); border: 1px solid var(--hg-borda); box-shadow: var(--hg-luz);  border-radius: 22px; animation: hg-subir 0.6s var(--hg-suave) backwards; }
+:global(:root[data-estilo='hg']) .kpiHero { background: radial-gradient(135% 160% at 100% 0%, rgba(98,168,220,0.3), transparent 60%), var(--hg-vidro); border-color: rgba(140,195,236,0.32); }
+:global(:root[data-estilo='hg']) .iconBtn,
+:global(:root[data-estilo='hg']) .compareBtn,
+:global(:root[data-estilo='hg']) .colBtn { background: rgba(255,255,255,0.04); border: 1px solid var(--hg-borda); border-radius: 999px; }
+:global(:root[data-estilo='hg']) .compareOn { background: rgba(98,168,220,0.14); border-color: rgba(140,195,236,0.4); color: var(--text); }
+:global(:root[data-estilo='hg']) .modalBox { background: var(--hg-vidro); border: 1px solid var(--hg-borda); box-shadow: var(--hg-luz);  border-radius: 26px; }
+:global(:root[data-estilo='hg']) .page { --ads-acc: #62A8DC; }
+:global(:root[data-estilo='hg']) .kpi::before,
+:global(:root[data-estilo='hg']) .card::before { display: none; }

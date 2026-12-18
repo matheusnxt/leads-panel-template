@@ -389,3 +389,12 @@
   overflow: auto;
 }
 .fillCol .pagination { flex-shrink: 0; }
+
+/* ── Estilo HealthGo ── */
+:global(:root[data-estilo='hg']) .wrapper { background: var(--hg-vidro); border: 1px solid var(--hg-borda); box-shadow: var(--hg-luz);  border-radius: 22px; animation: hg-subir 0.7s var(--hg-suave) backwards; }
+:global(:root[data-estilo='hg']) .table thead th { background: #141B28; color: var(--text-faint); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+:global(:root[data-estilo='hg']) .row:hover { background: rgba(98,168,220,0.08); }
+:global(:root[data-estilo='hg']) .pickerBtn { background: rgba(255,255,255,0.04); border: 1px solid var(--hg-borda); border-radius: 999px; }
+:global(:root[data-estilo='hg']) .pageBtn { border-radius: 999px; }
+:global(:root[data-estilo='hg']) .pageActive { color: #fff; background: var(--gradient-cta); border: 1px solid rgba(255,255,255,0.24); border-radius: 999px; box-shadow: var(--hg-botao-luz); }
+:global(:root[data-estilo='hg']) .badge { border-radius: 999px; }

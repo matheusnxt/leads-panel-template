@@ -167,3 +167,6 @@
   }
   .backdrop { padding: 0; align-items: flex-end; }
 }
+
+/* ── Estilo HealthGo ── */
+:global(:root[data-estilo='hg']) .modal { background: var(--hg-vidro); border: 1px solid var(--hg-borda); box-shadow: var(--hg-luz);  border-radius: 26px; }

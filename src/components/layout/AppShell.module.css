@@ -45,3 +45,10 @@
     from { opacity: 0 } to { opacity: 1 }
   }
 }
+
+/* ── Estilo HealthGo ── */
+:global(:root[data-estilo='hg']) .shell { background: #0A0E15; }
+:global(:root[data-estilo='hg']) .main { position: relative; isolation: isolate; }
+:global(:root[data-estilo='hg']) .main::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(70% 55% at 50% -8%, rgba(98,168,220,0.17), transparent 70%); }
+:global(:root[data-estilo='hg']) .main::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: linear-gradient(rgba(140,195,236,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(140,195,236,0.06) 1px, transparent 1px); background-size: 56px 56px; background-position: center top; -webkit-mask-image: radial-gradient(ellipse 80% 62% at 50% 0%, #000 0%, transparent 78%); mask-image: radial-gradient(ellipse 80% 62% at 50% 0%, #000 0%, transparent 78%); }
+:global(:root[data-estilo='hg']) .content { background: transparent; }

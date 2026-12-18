@@ -16,10 +16,10 @@ const pct = (n: number) => (n || 0).toLocaleString('pt-BR', { minimumFractionDig
 // Funil trapezoidal (mesmo estilo da aba Meta Ads).
 const FUNNEL_INSETS = [0, 8, 17, 26, 34]
 const FUNNEL_FILLS = [
-  'linear-gradient(180deg,#4f46e5,#4338ca)',
-  'linear-gradient(180deg,#6366f1,#4f46e5)',
-  'linear-gradient(180deg,#a5b4fc,#818cf8)',
-  'linear-gradient(180deg,#10b981,#047857)',
+  'var(--funil-1, linear-gradient(180deg,#4f46e5,#4338ca))',
+  'var(--funil-2, linear-gradient(180deg,#6366f1,#4f46e5))',
+  'var(--funil-3, linear-gradient(180deg,#a5b4fc,#818cf8))',
+  'var(--funil-4, linear-gradient(180deg,#10b981,#047857))',
 ]
 const FUNNEL_DARKTEXT = [false, false, true, false]
 

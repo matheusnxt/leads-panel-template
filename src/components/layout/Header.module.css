@@ -197,3 +197,19 @@
   /* em telas bem estreitas, esconde a busca (fica o filtro de busca na FilterBar? não há; mantemos a lupa compacta) */
   .searchInput { font-size: 16px; } /* evita zoom do iOS ao focar */
 }
+
+/* ── Estilo HealthGo ── */
+:global(:root[data-estilo='hg']) .header { background: rgba(10,14,21,0.72); border-bottom: 1px solid var(--hg-borda); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); }
+:global(:root[data-estilo='hg']) .title { font-family: var(--font-intertight), sans-serif; letter-spacing: -0.032em; }
+:global(:root[data-estilo='hg']) .badge { color: #8CC3EC; background: rgba(98,168,220,0.1); border: 1px solid rgba(140,195,236,0.26); padding-inline: 12px; }
+:global(:root[data-estilo='hg']) .searchInput { background: rgba(255,255,255,0.04); border: 1px solid var(--hg-borda); border-radius: 999px; }
+:global(:root[data-estilo='hg']) .searchInput:focus { border-color: rgba(98,168,220,0.65); box-shadow: 0 0 0 3px rgba(98,168,220,0.16); }
+:global(:root[data-estilo='hg']) .viewToggle { background: rgba(255,255,255,0.04); border: 1px solid var(--hg-borda); border-radius: 999px; }
+:global(:root[data-estilo='hg']) .viewBtn { border-radius: 999px; }
+:global(:root[data-estilo='hg']) .viewBtnActive { background: rgba(98,168,220,0.14); border-color: rgba(140,195,236,0.4); color: var(--text); }
+:global(:root[data-estilo='hg']) .themeBtn,
+:global(:root[data-estilo='hg']) .refreshBtn,
+:global(:root[data-estilo='hg']) .menuBtn { border-radius: 999px; }
+
+/* O desfoque do cabeçalho cria uma camada própria: sem isto o menu de aparência fica atrás dos filtros. */
+:global(:root[data-estilo='hg']) .header { position: relative; z-index: 40; }

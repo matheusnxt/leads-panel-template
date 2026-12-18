@@ -332,3 +332,17 @@
     overflow-y: auto;
   }
 }
+
+/* ── Estilo HealthGo ── */
+:global(:root[data-estilo='hg']) .column { background: linear-gradient(180deg, rgba(20,26,38,0.72), rgba(13,17,26,0.72)); border: 1px solid var(--hg-borda); border-radius: 22px; box-shadow: var(--hg-luz); animation: hg-subir 0.7s var(--hg-suave) backwards; }
+:global(:root[data-estilo='hg']) .column:nth-child(2) { animation-delay: 80ms; }
+:global(:root[data-estilo='hg']) .column:nth-child(3) { animation-delay: 160ms; }
+:global(:root[data-estilo='hg']) .column:nth-child(4) { animation-delay: 240ms; }
+:global(:root[data-estilo='hg']) .columnHeader { background: transparent; border-radius: 22px 22px 0 0; }
+:global(:root[data-estilo='hg']) .columnOver { border-color: rgba(98,168,220,0.7); box-shadow: 0 0 0 1px rgba(98,168,220,0.4), 0 0 34px rgba(98,168,220,0.2); }
+:global(:root[data-estilo='hg']) .card { background: rgba(255,255,255,0.035); border: 1px solid var(--hg-borda); border-radius: 16px; transition: border-color 0.22s var(--hg-suave), background-color 0.22s var(--hg-suave), box-shadow 0.26s var(--hg-suave), translate 0.26s var(--hg-mola); }
+:global(:root[data-estilo='hg']) .card:hover { border-color: rgba(98,168,220,0.45); background: rgba(98,168,220,0.07); box-shadow: 0 10px 26px rgba(0,0,0,0.35); translate: 0 -2px; }
+:global(:root[data-estilo='hg']) .cardTag { border-radius: 999px; background: rgba(255,255,255,0.06); }
+:global(:root[data-estilo='hg']) .columnCount { border-radius: 999px; }
+:global(:root[data-estilo='hg']) .sortSelect,
+:global(:root[data-estilo='hg']) .sortDirBtn { background: rgba(255,255,255,0.04); border: 1px solid var(--hg-borda); border-radius: 999px; }
